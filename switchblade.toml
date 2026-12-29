@@ -1,0 +1,131 @@
+schema = 1
+slug = "tailscale"
+title = "Tailscale"
+subtitle = "Control Tailscale from Switchblade"
+icon = "network"
+tint = "blue"
+version = "0.1.0"
+
+[capabilities]
+exec = true
+network = true
+
+[[commands]]
+name = "up"
+title = "Tailscale: Connect"
+subtitle = "Bring Tailscale online"
+icon = "play.fill"
+tint = "green"
+keywords = ["tailscale", "vpn", "connect", "up"]
+mode = "compact"
+argv = ["tailscale", "up"]
+
+[[commands]]
+name = "down"
+title = "Tailscale: Disconnect"
+subtitle = "Take Tailscale offline"
+icon = "stop.circle.fill"
+tint = "red"
+keywords = ["tailscale", "vpn", "disconnect", "down"]
+mode = "compact"
+argv = ["tailscale", "down"]
+
+[[commands]]
+name = "status"
+title = "Tailscale: Copy Status"
+subtitle = "Copy connection state and tailnet machines"
+icon = "network"
+keywords = ["tailscale", "status", "machines", "peers", "devices"]
+mode = "full_output"
+argv = ["tailscale", "status"]
+
+[[commands]]
+name = "ip"
+title = "Tailscale: Copy IP"
+subtitle = "Copy this machine's Tailscale IPv4 address"
+icon = "link"
+keywords = ["tailscale", "ip", "address"]
+mode = "compact"
+argv = ["tailscale", "ip", "-4"]
+
+[[commands]]
+name = "exit-nodes"
+title = "Tailscale: Exit Nodes"
+subtitle = "List available exit nodes"
+icon = "arrow.triangle.branch"
+keywords = ["tailscale", "exit", "node", "gateway"]
+mode = "full_output"
+argv = ["tailscale", "exit-node", "list"]
+
+[[commands]]
+name = "use-exit-node"
+title = "Tailscale: Use Exit Node"
+subtitle = "Route internet traffic through a Tailscale exit node"
+icon = "arrow.up.right"
+keywords = ["tailscale", "exit", "node", "use", "route"]
+mode = "compact"
+argv = ["tailscale", "set", "--exit-node", "{arg}"]
+arg = "Exit node IP or hostname"
+
+[[commands]]
+name = "clear-exit-node"
+title = "Tailscale: Clear Exit Node"
+subtitle = "Stop routing traffic through a Tailscale exit node"
+icon = "xmark.circle"
+keywords = ["tailscale", "exit", "node", "clear", "off"]
+mode = "compact"
+argv = ["tailscale", "set", "--exit-node="]
+
+[[commands]]
+name = "accept-dns-on"
+title = "Tailscale: Accept DNS On"
+subtitle = "Use Tailscale DNS settings"
+icon = "checkmark.circle"
+keywords = ["tailscale", "dns", "accept", "on"]
+mode = "compact"
+argv = ["tailscale", "set", "--accept-dns=true"]
+
+[[commands]]
+name = "accept-dns-off"
+title = "Tailscale: Accept DNS Off"
+subtitle = "Ignore Tailscale DNS settings"
+icon = "xmark.circle"
+keywords = ["tailscale", "dns", "accept", "off"]
+mode = "compact"
+argv = ["tailscale", "set", "--accept-dns=false"]
+
+[[commands]]
+name = "ping"
+title = "Tailscale: Ping Machine"
+subtitle = "Ping a tailnet machine at the Tailscale layer"
+icon = "dot.radiowaves.left.and.right"
+keywords = ["tailscale", "ping", "machine", "peer"]
+mode = "compact"
+argv = ["tailscale", "ping", "{arg}"]
+arg = "Machine IP or hostname"
+
+[[commands]]
+name = "netcheck"
+title = "Tailscale: Netcheck"
+subtitle = "Copy local network and NAT analysis"
+icon = "chart.line.uptrend.xyaxis"
+keywords = ["tailscale", "network", "netcheck", "nat", "diagnose"]
+mode = "full_output"
+argv = ["tailscale", "netcheck"]
+
+[[commands]]
+name = "whoami"
+title = "Tailscale: Who Am I"
+subtitle = "Copy this machine's Tailscale identity"
+icon = "person.crop.circle.fill"
+keywords = ["tailscale", "whoami", "identity", "account"]
+mode = "full_output"
+argv = ["tailscale", "whoami"]
+
+[[commands]]
+name = "admin"
+title = "Tailscale: Open Admin Console"
+subtitle = "Open the Tailscale admin console"
+icon = "globe"
+keywords = ["tailscale", "admin", "console", "web", "machines"]
+url = "https://login.tailscale.com/admin/machines"
