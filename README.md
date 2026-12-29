@@ -1,6 +1,6 @@
 # Switchblade Tailscale
 
-Draft Tier 0 extension for [Switchblade](https://anoma.ly/switchblade/) wrapping the Tailscale CLI.
+A [Switchblade](https://anoma.ly/switchblade/) extension that controls the Tailscale local CLI.
 
 ## Requirements
 
@@ -11,29 +11,34 @@ Draft Tier 0 extension for [Switchblade](https://anoma.ly/switchblade/) wrapping
 ## Install
 
 ```sh
-switchblade ext install ./tailscale-switchblade
+switchblade ext install github:rhrabun/switchblade-tailscale
 ```
 
-Or from a GitHub release containing `switchblade.toml` as an asset:
-
-```sh
-switchblade ext install github:owner/repo
-```
+Switchblade installs the `switchblade.toml` asset from the latest GitHub release.
 
 ## Commands
 
-- Connect / Disconnect
-- Copy Status (machines and peers)
-- Copy Tailscale IPv4 address
-- List exit nodes / Use exit node / Clear exit node
-- Accept DNS on/off
-- Ping a machine
-- Netcheck
-- Who Am I
-- Open Admin Console
+- Tailscale: Connect / Disconnect
+- Tailscale: Toggle DNS
+- Tailscale: Accept Routes On / Off
+- Tailscale: Shields Up On / Off
+- Tailscale: IP Address
+- Tailscale: Use Exit Node / Clear Exit Node
+- Tailscale: Ping Machine
+- Tailscale: Open Admin Console
 
-No WASM plugin is needed; this is a declarative `switchblade.toml` pack using direct `argv` calls.
+This is a declarative `schema = 1` pack using direct `argv` calls plus one AppleScript toggle for DNS; no WASM plugin is needed.
+
+## Postponed
+
+Status, machines, exit-node lists, netcheck and whoami commands are postponed until Switchblade has interactive List/Detail support for local CLI output.
 
 ## Limits
 
-Current Switchblade Tier 0 packs have no interactive List/Detail UI or live refresh. This gives command/hotkey control and clipboard output rather than Raycast's selectable machine list and menu bar.
+Current Switchblade Tier 0 packs have no interactive List/Detail UI or live refresh. This pack focuses on direct state-changing commands and small command results rather than a selectable machine list and menu bar.
+
+On macOS, install the Tailscale CLI wrapper on `PATH` (for example `/usr/local/bin/tailscale`). Pointing directly at `/Applications/Tailscale.app/Contents/MacOS/Tailscale` can make Tailscale try to launch its GUI instead of running CLI commands.
+
+## License
+
+MIT
